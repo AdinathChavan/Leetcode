@@ -23,9 +23,6 @@ class Solution {
          return Integer.compare(r1,r2);
        });
 
-       for(interval e: items){
-        System.out.print(e.start+" "+e.end+"|");
-       }
 
        int maxTime = items[0].end;
        int count =0;
