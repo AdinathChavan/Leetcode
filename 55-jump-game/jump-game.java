@@ -1,20 +1,13 @@
 class Solution {
     public boolean canJump(int[] nums) {
-        
-        Boolean[] dp = new Boolean[nums.length];
 
-        return jump(0,nums,dp);
-    }
+        int max= 0;
 
-    public boolean jump(int i, int[] nums, Boolean[] dp){
-
-        if(i==nums.length-1) return true;
-        if(dp[i]!=null) return dp[i];
-
-        boolean result = false;
-        for(int j=i+1; j<=i+nums[i]; j++){
-            result = result || jump(j,nums,dp);
+        for(int i=0; i<nums.length; i++){
+            if(i>max) return false;
+            max = Math.max(max, i+nums[i]);
         }
-        return dp[i]=result;
+        return true;
+        
     }
 }
